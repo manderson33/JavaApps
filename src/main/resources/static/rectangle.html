@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rectangle Calculator</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<h1>Rectangle Calculator</h1>
+
+<div class="form-container">
+    <label for="length">Length</label>
+    <input type="number" id="length" placeholder="e.g. 5" step="any">
+
+    <label for="width">Width</label>
+    <input type="number" id="width" placeholder="e.g. 3" step="any">
+
+    <br><br>
+    <button class="btn btn-teal" onclick="calculate()">Calculate</button>
+    <div class="result" id="result"></div>
+    <a class="back-link" href="/">← Back to home</a>
+</div>
+
+<script>
+    function calculate() {
+        const length = document.getElementById('length').value;
+        const width = document.getElementById('width').value;
+        fetch(`/rectangle?length=${length}&width=${width}`)
+            .then(r => r.text())
+            .then(msg => document.getElementById('result').innerHTML = msg);
+    }
+</script>
+</body>
+</html>
